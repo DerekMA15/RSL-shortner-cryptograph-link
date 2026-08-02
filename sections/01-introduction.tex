@@ -1,0 +1,36 @@
+\section{Introdução}
+
+Os serviços de encurtamento de URL tornaram-se infraestruturas essenciais para a comunicação 
+e o compartilhamento de dados na Web moderna. Ao converter Uniform Resource Locators (URLs) 
+extensas em pseudônimos curtos e gerenciáveis, tais aplicações otimizam a navegação, 
+facilitam a distribuição de conteúdos em canais com limitação de caracteres e fornecem 
+métricas de acesso aos provedores de serviços.
+
+Contudo, a arquitetura convencional adotada por grande parte desses sistemas introduz 
+vulnerabilidades operacionais e de segurança significativas. Tradicionalmente, a geração de 
+identificadores curtos fundamenta-se em sequências numéricas incrementais convertidas por 
+algoritmos de codificação simples, como a representação em Base62. Essa previsibilidade 
+algorítmica expõe o serviço a ataques de enumeração por força bruta, permitindo que atacantes
+mapeiem e acessem recursos privados ou confidenciais armazenados na base de dados do 
+encurtador sem a devida autorização.
+
+Apesar dos riscos associados à previsibilidade dos links, a literatura científica sobre 
+segurança em encurtadores de URL tem priorizado abordagens voltadas à detecção de ameaças na 
+camada de aplicação, como a identificação de campanhas de \textit{phishing} e a filtragem de 
+domínios maliciosos. Notadamente, observa-se uma escassez de investigações focadas no 
+fortalecimento da segurança nativa dos algoritmos de encurtamento, isto é, na aplicação de 
+mecanismos criptográficos, funções de \textit{hash} com salting ou esquemas de cifragem no 
+momento do processamento e geração da chave de redirecionamento.
+
+Diante desse cenário, este trabalho apresenta uma Revisão Sistemática da Literatura (RSL) com
+o objetivo de investigar e sintetizar o estado da arte referente ao uso de mecanismos 
+criptográficos em serviços de encurtamento de URL. Especificamente, busca-se identificar os 
+algoritmos e arquiteturas propostos na literatura, bem como analisar seus impactos na 
+latência de resposta, na capacidade de vazão (\textit{throughput}) e na resiliência contra 
+ataques de enumeração.
+
+Este artigo está estruturado da seguinte forma: a Seção~(Seção II) detalha a 
+metodologia de pesquisa e o protocolo da RSL; a Seção~(Seção III) apresenta os 
+resultados obtidos e a análise dos estudos primários selecionados; a Seção~(Seção IV)
+discute as implicações dos achados e a lacuna identificada; e a Seção~(Seção V) 
+conclui o trabalho indicando direcionamentos para pesquisas futuras.

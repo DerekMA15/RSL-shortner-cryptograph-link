@@ -1,0 +1,8 @@
+\section{Conclusão}
+\label{sec:conclusion}
+
+Este trabalho apresentou uma Revisão Sistemática da Literatura (RSL) focada no mapeamento e na análise de mecanismos criptográficos e algoritmos de proteção aplicados a serviços de encurtamento de URL. A partir de um protocolo de pesquisa estruturado e conduzido nas principais bases de dados da Ciência da Computação, foram identificados 100 artigos primários publicados no período de 2021 a 2026. Após a aplicação de critérios rigorosos de inclusão, exclusão e avaliação de qualidade (QA), apenas 4 estudos abordavam diretamente a implementação e a validação de segurança algorítmica no \textit{backend}.
+
+Os achados evidenciam uma lacuna crítica na literatura científica atual, que concentra a maior parte das investigações na detecção de ameaças periféricas (como identificação de \textit{phishing} e análise de reputação no cliente) em detrimento da segurança intrínseca dos identificadores curtos. A previsibilidade decorrente de codificações simples, como a geração sequencial em Base62, permanece como uma vulnerabilidade explorável para ataques de enumeração por força bruta e raspagem não autorizada de links privados.
+
+Conclui-se que o desenvolvimento de serviços de encurtamento modernos exige um equilíbrio rigoroso entre proteção criptográfica e eficiência computacional, garantindo resiliência contra ataques sem comprometer a alta vazão (\textit{throughput}) e a baixa latência de redirecionamento HTTP. Como trabalhos futuros, recomenda-se a investigação e o benchmark de novas arquiteturas de \textit{backend} que combinem técnicas de \textit{salting} e permutação pseudoaleatória com camadas de \textit{caching} de alto desempenho, promovendo uma segurança nativa e transparente ao usuário final.

@@ -1,0 +1,22 @@
+\section{Discussão}
+\label{sec:discussion}
+
+A análise dos estudos primários selecionados nesta RSL revela aspectos críticos sobre a maturidade tecnológica e as direções da pesquisa em segurança para serviços de encurtamento de URL. Embora a relevância desses serviços seja amplamente reconhecida na infraestrutura da Web, os resultados evidenciam uma clara assimetria entre as abordagens de segurança propostas e a proteção algorítmica no \textit{backend}.
+
+\subsection{A Lacuna na Segurança Algorítmica e de Backend}
+A triagem inicial de 100 artigos primários demonstrou que a esmagadora maioria da literatura científica direciona esforços para a detecção de ameaças na perspectiva do cliente ou da rede. Prevalecem estudos voltados à identificação de \textit{phishing} mediante técnicas de aprendizado de máquina, análise de listas negras (\textit{blacklists}) e verificação de reputação de domínios.
+
+Em contrapartida, observa-se uma escassez de pesquisas focadas no fortalecimento intrínseco dos algoritmos de geração de links curtos. Apenas 4 estudos abordaram de forma direta o uso de mecanismos criptográficos, funções de \textit{hash} ou arquiteturas descentralizadas para impedir a enumeração por força bruta. Essa lacuna é preocupante, pois a previsibilidade dos identificadores (frequentemente baseados em sequências numéricas simples em Base62) permanece como o principal vetor de ataque para raspagem (\textit{scraping}) não autorizada de dados e violação de privacidade de links privados.
+
+\subsection{O Trade-off entre Proteção Criptográfica e Desempenho}
+Um dos achados mais relevantes desta revisão refere-se ao dilema operacional entre nível de segurança e eficiência computacional. Serviços de encurtamento de URL exigem altíssima vazão (\textit{throughput}) e latência de resposta na casa dos milissegundos, uma vez que cada redirecionamento implica em uma requisição HTTP intermediária.
+
+A introdução de rotinas criptográficas complexas (como cifragem assimétrica ou verificação em cadeias de blocos) eleva o custo computacional do \textit{backend}. Nos estudos analisados, como em~\cite{haripriya2024enhancing} e~\cite{deepali2025ziplink}, nota-se que a aplicação de funções de \textit{hash} e roteamento dinâmico busca justamente equilibrar essa equação, reduzindo a previsibilidade do link sem inviabilizar o tempo de resposta do servidor sob alta concorrência de acessos.
+
+\subsection{Aplicações Práticas e Oportunidades de Pesquisa}
+Os resultados apontam para a necessidade premente de novas abordagens arquiteturais no desenvolvimento de \textit{backends} para encurtadores de URL. Entre as oportunidades de pesquisas futuras, destacam-se:
+\begin{itemize}
+    \item \textbf{Codificação Criptograficamente Segura:} Desenvolvimento de algoritmos de conversão em Base62 acrescidos de \textit{salting} e permutação pseudoaleatória, mantendo a chave curta sem permitir a enumeração sequencial;
+    \item \textbf{Estratégias de Caching de Baixa Latência:} Integração de camadas de memória em cache (ex: Redis ou Memcached) associadas a validações criptográficas de integridade no momento do redirecionamento;
+    \item \textbf{Modelos Híbridos de Validação:} Combinação de proteção algorítmica no \textit{backend} com verificações leves no cliente, mitigando tanto a enumeração quanto o redirecionamento para destinos maliciosos.
+\end{itemize}

@@ -1,0 +1,45 @@
+\section{Resultados}
+\label{sec:results}
+
+Nesta seção, são apresentados os resultados obtidos a partir da análise detalhada dos 4 estudos primários selecionados após a etapa de Avaliação de Qualidade (QA). Os trabalhos foram sintetizados para responder às Questões de Pesquisa (QP1 a QP4) definidas no protocolo da RSL.
+
+\subsection{Mapeamento dos Estudos Primários}
+
+A Tabela~\ref{tab:mapeamento_estudos} consolida as principais características técnicas de cada estudo selecionado, destacando os algoritmos criptográficos ou de codificação empregados, o mecanismo de proteção implementado e a forma de validação/teste de desempenho realizada pelos autores.
+
+\begin{table*}[htbp]
+\caption{Mapeamento dos Estudos Primários Selecionados na RSL}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{2.8cm}|p{2.8cm}|p{4.2cm}|p{3.8cm}|c|}
+\hline
+\textbf{Estudo / Ref.} & \textbf{Mecanismo} & \textbf{Foco de Segurança} & \textbf{Validação} & \textbf{QA} \\
+\hline
+Deepali (2025)~\cite{deepali2025ziplink} & Base62 e Roteamento & Mitigação de previsibilidade e escalabilidade & Carga e vazão (\textit{Throughput}) & 0,88 \\
+\hline
+Haripriya (2024)~\cite{haripriya2024enhancing} & Funções de \textit{Hash} & Controle de acesso e anti-enumeração & Análise de segurança e latência & 0,75 \\
+\hline
+Agrawal (2022)~\cite{agrawal2022decentralized} & Rede Descentralizada & Imutabilidade e eliminação de falhas & Nós distribuídos & 0,75 \\
+\hline
+Barbhuyan (2025)~\cite{barbhuyan2025browser} & Cifras/Extensão & Cifragem e privacidade no cliente & \textit{Overhead} no navegador & 0,88 \\
+\hline
+\end{tabular}
+\label{tab:mapeamento_estudos}
+\end{center}
+\end{table*}
+
+
+\subsection{Análise das Questões de Pesquisa}
+
+\subsubsection{QP1 -- Definição do Problema e Objetivos}
+A totalidade dos artigos selecionados (100\%) define com clareza o problema abordado. Contudo, enquanto estudos como~\cite{haripriya2024enhancing} e~\cite{deepali2025ziplink} focam na fragilidade estrutural da geração de links curtos, outros como~\cite{barbhuyan2025browser} direcionam a abordagem para a preservação da privacidade na camada de transporte e cliente.
+
+\subsubsection{QP2 -- Detalhamento do Mecanismo Criptográfico}
+Em relação ao detalhamento técnico dos algoritmos, notou-se variabilidade na profundidade das arquiteturas. Trabalhos focados na estrutura de dados (ex: uso otimizado de Base62 e funções de \textit{hash}) explicitam as funções matemáticas de conversão. Em contrapartida, soluções baseadas em redes descentralizadas~\cite{agrawal2022decentralized} priorizam a especificação dos protocolos de consenso e armazenamento distribuído.
+
+\subsubsection{QP3 -- Validação e Avaliação de Desempenho}
+Os testes experimentais constituem o ponto mais heterogêneo entre os estudos. Apenas uma parcela restrita dos trabalhos submeteu os encurtadores a testes formais de carga ou medição rigorosa de latência de resposta sob alta concorrência de requisições. O uso de ferramentas consolidadas de \textit{benchmark} (como Apache JMeter ou Locust) foi reportado de forma incipiente.
+
+\subsubsection{QP4 -- Discussão de Limitações e Trade-offs}
+Observou-se uma lacuna crítica na discussão transparente sobre o \textit{overhead} introduzido pelos mecanismos de segurança. A adição de camadas criptográficas ou cifragens no \textit{backend} inevitavelmente impacta o tempo de redirecionamento. A maioria dos estudos falha em apresentar uma análise exaustiva da relação custo-benefício entre o nível de proteção alcançado e a degradação de desempenho em cenários de alta vazão.

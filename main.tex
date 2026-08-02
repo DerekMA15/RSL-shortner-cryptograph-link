@@ -1,0 +1,66 @@
+\documentclass[conference]{IEEEtran}
+% \IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs} % Para tabelas acadêmicas bem formatadas
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{tabularx}
+
+\begin{document}
+
+\title{O Uso de Mecanismos Criptográficos em Serviços de Encurtamento de URL: Uma Revisão Sistemática}
+
+\author{
+    \IEEEauthorblockN{Derek Marques Almeida}
+    \IEEEauthorblockA{\textit{dpt. de Computação} \\
+    \textit{Universidade Federal de Sergipe (UFS)}\\
+    São Cristóvão, Brasil\\
+    derek.almeida@dcomp.ufs.br}
+}
+
+%adicionar Verônica
+
+\maketitle
+
+% \begin{abstract}
+% Essa determinada Revisão tem como papel principal analisar os principais mecanismos Criptográficos em Serviços de encurtadores de URLs, 
+% visando compreender as principais Criptografias utilizadas, a segurança e comparação com outros ja disponiveis em extensões de Navegadores. 
+% A crescente dem
+% \end{abstract}
+
+\begin{abstract}
+URL shortening services are fundamental components of the modern Web; however, conventional approaches 
+present critical vulnerabilities, such as susceptibility to enumeration (brute-force) attacks and the 
+absence of native privacy mechanisms. This Systematic Literature Review (SLR) analyzes the use of 
+cryptographic mechanisms and encoding algorithms applied to the architecture of URL shorteners, as well as 
+their impacts on system performance. Based on a structured search protocol executed across major academic 
+databases, 100 primary studies were identified. Following the application of rigorous inclusion, exclusion, 
+and quality assessment criteria, only 4 studies directly addressed the implementation and validation of 
+cryptographic techniques in short link generation and redirection. The findings reveal a significant research gap 
+in the scientific literature, which predominantly prioritizes behavioral analysis of social engineering over 
+algorithmic security. It is concluded that there is a pressing demand for the development of robust 
+architectures that balance data protection with high throughput and low latency.
+\end{abstract}
+
+\begin{IEEEkeywords}
+URL Shortener; Cryptography; Hashing; Software Security; Performance Evaluation.
+\end{IEEEkeywords}
+
+% Importando as seções modularizadas
+\input{sections/01-introduction}
+\input{sections/02-methodology}
+\input{sections/03-results}
+\input{sections/04-discussion}
+\input{sections/05-conclusion}
+
+% Referências Bibliográficas
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

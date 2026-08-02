@@ -1,0 +1,54 @@
+\section{Metodologia}
+\label{sec:methodology}
+
+Para garantir o rigor acadêmico, a reprodutibilidade e a transparência na condução desta Revisão Sistemática da Literatura (RSL), o estudo fundamentou-se em um protocolo estruturado executado com o auxílio da ferramenta Parsifal (\textit{Perform Systematic Literature Reviews}). As etapas metodológicas compreenderam a formulação das questões de pesquisa, a definição das strings de busca, a seleção nas bases de dados e a aplicação de critérios formais de inclusão, exclusão e avaliação de qualidade.
+
+\subsection{Questões de Pesquisa (QP)}
+A investigação foi delineada a partir de quatro Questões de Pesquisa (QP) centrais, formuladas para avaliar a relevância técnica e a profundidade das soluções identificadas:
+
+\begin{itemize}
+    \item \textbf{QP1:} O estudo define claramente os objetivos e o problema de segurança ou criptografia abordado no serviço de encurtamento de URL?
+    \item \textbf{QP2:} O mecanismo criptográfico, algoritmo de \textit{hashing} ou arquitetura de segurança é detalhado adequadamente para permitir compreensão e replicação técnica?
+    \item \textbf{QP3:} A solução proposta foi submetida a algum processo de validação experimental, teste de carga (\textit{benchmark}) ou análise formal de desempenho e segurança?
+    \item \textbf{QP4:} Os resultados e as limitações da abordagem (especialmente os \textit{trade-offs} entre nível de segurança e latência/vazão) foram discutidos de forma transparente?
+\end{itemize}
+
+\subsection{Estratégia de Busca e Fontes de Informação}
+A estratégia de amostragem foi estruturada em torno de uma string de busca facetada, combinando termos primários do domínio de encurtamento com termos do domínio de segurança e criptografia. 
+
+Nas bases de dados com suporte a caracteres de truncamento (\textit{wildcards}), utilizou-se a seguinte expressão:
+
+\begin{quote}
+\small
+\texttt{("URL shortener" OR "URL shortening" OR "link shortener") AND (cryptograph* OR encrypt* OR hash* OR "security mechanism")}
+\end{quote}
+
+Para repositórios sem suporte ao operador asterisco, os termos foram expandidos explicitamente:
+
+\begin{quote}
+\small
+\texttt{("URL shortener" OR "URL shortening" OR "link shortener") AND (cryptography OR encryption OR hash OR "security mechanism")}
+\end{quote}
+
+A coleta de dados foi realizada via acesso federado (Comunidade Acadêmica Federateda - Café do Portal de Periódicos CAPES), contemplando os principais repositórios científicos da Ciência da Computação e Engenharia de Software: ACM Digital Library, IEEE Xplore, ScienceDirect e Elsevier. A busca foi delimitada ao período de 2021 a 2026, visando mapear o estado da arte dos últimos cinco anos.
+
+\subsection{Seleção de Estudos e Avaliação de Qualidade}
+A fase inicial de busca retornou um total de 100 artigos primários. O gerenciamento e a triagem das referências foram conduzidos na plataforma Parsifal. A relação de distribuição dos estudos identificados por base de dados é ilustrada na Fig.1.
+
+% provavelmente tem como criar esse gráfico de pizza no Latex, vou olhar depois isso. 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig1.png}
+\caption{Distribuição dos artigos primários identificados por fonte de pesquisa.}
+\label{fig:fontes}
+\end{figure}
+
+Conforme observado na Fig.1, a distribuição evidencia a concentração de publicações em veículos especializados em computação e sistemas distribuídos. 
+
+Os 100 artigos identificados passaram por um processo de seleção em duas etapas:
+\begin{enumerate}
+    \item \textbf{Triagem Inicial (Título e Resumo):} Aplicação dos Critérios de Inclusão (CI) — estudos focados na engenharia, arquitetura ou algoritmia de encurtadores — e Critérios de Exclusão (CE) — artigos focados exclusivamente em análise de comportamento do usuário, engenharia social ou manipulação de ferramentas como \textit{phishing} como meio de coleta de informações sem foco exclusivo na arquitetura de encurtadores de URL no \textit{backend}.
+    \item \textbf{Avaliação de Qualidade (QA):} Leitura integral dos artigos pré-selecionados para responder às quatro Questões de Pesquisa (QP1 a QP4). A avaliação utilizou uma escala de pontuação fixa: 1,0 (atende totalmente), 0,5 (atende parcialmente) e 0,0 (não atende).
+\end{enumerate}
+
+Ao final da avaliação metodológica rigorosa, apenas 4 artigos atenderam integralmente a todos os critérios de qualidade e relevância técnica, compondo o repositório final de estudos primários desta RSL.
